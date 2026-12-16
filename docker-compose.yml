@@ -1,0 +1,24 @@
+services:
+  body-tone-gym:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      NODE_ENV: production
+      TZ: Africa/Johannesburg
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET}
+      INITIAL_OWNER_EMAIL: ${INITIAL_OWNER_EMAIL:-owner@bodytone.co.za}
+      INITIAL_OWNER_PASSWORD: ${INITIAL_OWNER_PASSWORD:-}
+      DATABASE_PATH: /app/data/gym.db
+      PHOTOS_PATH: /app/data/photos
+    volumes: ["./data:/app/data"]
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

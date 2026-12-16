@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), system-ui, sans-serif;
+}
+
+.tabular-nums-zar {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-brand-gradient {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.18);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.btn-brand-gradient:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 10px 28px rgba(239, 68, 68, 0.28);
+  filter: brightness(1.06);
+}
+
+.btn-brand-gradient:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.panel-card {
+  background-color: #111113;
+  border: 1px solid #27272a;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease,
+    box-shadow 180ms ease, transform 180ms ease;
+}
+
+button {
+  border-radius: 9999px;
+}
+
+button:not(:disabled):hover,
+a:hover {
+  transform: translateY(-1px);
+}
+
+button:not(:disabled):active,
+a:active {
+  transform: translateY(0) scale(0.98);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #ef4444;
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea {
+  border-radius: 0.875rem;
+}
+
+.login-gallery-tile {
+  animation: memory-pop 7.2s ease-in-out infinite both;
+}
+
+.login-gallery-tile:nth-child(3n) { height: 96px; }
+.login-gallery-tile:nth-child(4n) { height: 112px; }
+.login-gallery-tile:nth-child(5n) { height: 68px; }
+
+@keyframes memory-pop {
+  0%, 12%, 88%, 100% { opacity: 0.24; transform: scale(0.88) translateY(5px); }
+  24%, 72% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.fingerprint-scan-stage {
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  overflow: hidden;
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at center, rgba(239, 68, 68, 0.1), transparent 70%), #09090b;
+  padding: 1.25rem;
+}
+
+.fingerprint-scan-label {
+  color: #f4f4f5;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.fingerprint-scan-sensor {
+  position: relative;
+  display: grid;
+  width: 8rem;
+  height: 8rem;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 1.5rem;
+  background: linear-gradient(145deg, #18181b, #09090b);
+  box-shadow: inset 0 0 28px rgba(239, 68, 68, 0.08), 0 0 28px rgba(239, 68, 68, 0.08);
+}
+
+.fingerprint-scan-icon {
+  width: 5rem;
+  height: 5rem;
+  color: #ef4444;
+  stroke-width: 1.4;
+  animation: fingerprint-glow 2.2s ease-in-out infinite;
+}
+
+.fingerprint-scan-beam {
+  position: absolute;
+  right: 0.5rem;
+  left: 0.5rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: #f87171;
+  box-shadow: 0 0 8px 2px rgba(239, 68, 68, 0.75), 0 0 22px 5px rgba(239, 68, 68, 0.3);
+  animation: fingerprint-scan 2.2s ease-in-out infinite alternate;
+}
+
+.fingerprint-scan-hint {
+  color: #a1a1aa;
+  font-size: 0.75rem;
+}
+
+@keyframes fingerprint-scan {
+  from { transform: translateY(-3.25rem); }
+  to { transform: translateY(3.25rem); }
+}
+
+@keyframes fingerprint-glow {
+  0%, 100% { opacity: 0.68; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  button:not(:disabled):hover,
+  button:not(:disabled):active,
+  a:hover,
+  a:active { transform: none; }
+  .login-gallery-tile { animation: none; opacity: 0.85; transform: none; }
+  .fingerprint-scan-icon { animation: none; opacity: 1; transform: none; }
+  .fingerprint-scan-beam { animation: none; opacity: 0.7; transform: none; }
+}

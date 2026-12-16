@@ -1,0 +1,2 @@
+# Install on Raspberry Pi OS with: sudo apt install python3-gpiozero
+# No third-party HTTP package is needed; the bridge uses Python's standard library.
